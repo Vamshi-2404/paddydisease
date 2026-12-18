@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PaddyLens | Rice leaf analyzer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163b2c;background:#fafbf6;font:16px Arial,sans-serif}
+button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none}button{background:none;border:0;padding:0}button:hover,a:hover{opacity:.78}
+header,footer,nav,.brand,.btn,.privacy,.images,.line{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:0 6vw}header{height:85px;background:white}nav{gap:34px;font-size:14px;font-weight:600}.brand{font-weight:700;font-size:26px;letter-spacing:-1px;gap:9px}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.brand svg{width:37px;height:37px}.git{border:1px solid #ced8cd;border-radius:50px;padding:11px 18px}
+main{display:grid;grid-template-columns:48% 52%;min-height:calc(100svh - 154px)}
+aside{background:linear-gradient(0deg,#061e10f5,#0a271994 53%,#0b27111a),url(3.jpg) center/cover;color:white;display:flex;flex-direction:column;justify-content:flex-end;padding:70px 5vw 76px 6vw;position:relative}
+.tag{font-size:11px;letter-spacing:2px;font-weight:bold;display:flex;align-items:center;gap:11px;color:#deff98}.tag:before{content:'';width:32px;height:1px;background:currentColor}
+h1{font-size:clamp(56px,6.2vw,112px);line-height:1;letter-spacing:-.055em;margin:23px 0;font-weight:500}em{font-family:Georgia,serif;color:#dcfc92;letter-spacing:-.045em}p{line-height:1.55;margin:10px 0;color:#5f7067}aside p{font-size:18px;color:#f3f6ed;max-width:416px}
+section{display:grid;place-items:center;padding:46px 6vw}.panel{width:min(100%,530px);min-width:0}h2{font-size:clamp(28px,2.6vw,46px);letter-spacing:-.045em;margin:0 0 10px}
+#drop{border:1.5px dashed #8caa90;border-radius:20px;display:flex;align-items:center;flex-direction:column;justify-content:center;width:100%;background:#f0f5e9;padding:35px 10px;margin:27px 0 18px;gap:11px}#drop:hover,#drop.over{background:#e5f1d8;opacity:1}
+.icon{background:#dfedce;padding:17px;border-radius:50%;display:grid;margin-bottom:7px}.icon svg{height:32px;width:32px}.btn{background:#154f36;color:white;font-weight:600;padding:15px 26px;justify-content:center;gap:10px;border-radius:40px;margin-top:10px;font-size:15px}.btn svg{width:19px;height:19px}
+small,.privacy,footer{color:#647569;font-size:13px}.privacy{gap:7px;justify-content:center}.privacy svg{width:16px;height:16px}
+.images{gap:12px;margin-top:13px}.images button{width:17%;border-radius:11px;overflow:hidden}.images img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.images button:hover{outline:3px solid #72a568}
+h3{font-size:15px;margin:32px 0 0}footer{height:69px;background:white;font-size:12px}#preview{width:95px;height:110px;object-fit:cover;border-radius:13px}.line{justify-content:space-between;margin:16px 0 7px}meter{height:12px;width:100%;display:block;accent-color:#246647}#result p,dialog p{font-size:15px}dialog{width:min(460px,92%);color:inherit;border:none;border-radius:20px;padding:34px}dialog::backdrop{background:#00180da3}#error{color:#923c1b} [hidden]{display:none!important}
+@media(max-width:800px){main{display:block}header{height:70px}.brand{font-size:21px}.brand svg{width:29px}nav{gap:15px;font-size:12px}.git{padding:8px 10px}aside{padding:55px 6vw 29px;background-position:center 45%}h1{font-size:50px;margin:14px 0}aside p{font-size:15px}.tag{font-size:10px}section{padding:34px 6vw}#drop{margin-top:20px;padding:25px 8px}.images{gap:7px}footer{gap:12px;font-size:11px}footer span:last-child{text-align:right}}
+
+body{background:#f3f7f4;color:#113d33}
+header{height:76px;border-bottom:1px solid #dae6e0}
+main{max-width:1350px;margin:0 auto;padding:30px 5vw;gap:24px;grid-template-columns:45fr 55fr}
+aside,section{border-radius:28px;min-width:0}
+aside{padding:4vw;background-position:55% center}
+section{background:white;padding:38px 4vw;border:1px solid #dfe9e4;grid-template-columns:100%}
+.btn{background:#007b57}
+.touch,.snap{display:none}
+h1{font-size:clamp(54px,6vw,84px);font-weight:600}
+#guide h3{margin-top:20px}dialog a,.link{color:#007454;text-decoration:underline;font-weight:bold}
+#drop{background:#f2f9f5;border-color:#63a58c}
+@media(pointer:coarse),(max-width:1024px){
+.snap{display:flex;width:100%;margin:21px 0 12px}
+.touch{display:inline}
+.desk,#drop .btn{display:none}
+#drop{padding:16px;margin:12px 0;gap:6px}
+.icon{display:none}
+}
+@media(max-width:800px){
+main{padding:16px 4vw}aside{padding:28px 6vw;border-radius:20px;background-image:linear-gradient(90deg,#072e20ef,#072e2040),url(3.jpg)}
+section{padding:24px 5vw;margin-top:16px;border-radius:20px}
+h1{font-size:clamp(36px,7vw,53px);margin:10px 0 0}h1 br{display:none}h1 em:before{content:' '}
+aside p{font-size:14px;max-width:315px;margin-bottom:0}
+header{padding:0 4vw;height:64px}nav{gap:16px}.git{display:none}
+h3{margin-top:22px}.panel>div>p{font-size:14px}
+}
+@media(max-width:480px){h1 br{display:block}h1 em:before{content:''}aside{padding:20px 6vw}nav{gap:11px}.brand{gap:5px}.privacy{font-size:12px}}
+@media(max-width:355px){.brand{font-size:17px}nav{font-size:11px}.brand svg{width:23px}}
+</style>
+<header><a href="./" class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#154f36" stroke="none"/><path d="M9 26Q5 10 28 7Q29 29 12 25M8 29L23 14M16 21V15M16 21H22" stroke="#dafa91"/></svg>PaddyLens</a><nav><button onclick="guide.showModal()">Crop guide</button><button onclick="document.querySelector('dialog').showModal()">How it works</button><a class="git" href="https://github.com/Vamshi-2404/paddydisease" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main><aside><div class="tag">CROP DOCTOR</div><h1>Check your<br><em>rice crop</em></h1><p>Check a rice plant photo for signs of leaf blast, brown spot or hispa damage.</p></aside>
+<section><div class="panel">
+<div id="start"><h2>Check leaf health</h2><p>Choose a clear, well-lit photo of your rice plant.</p>
+<input hidden type="file" accept="image/jpeg,image/png,image/webp" id="file">
+<input type="file" id="camera" hidden capture="environment" accept="image/*">
+<button class="btn snap" onclick="document.getElementById('camera').click()"><svg viewBox="0 0 24 24"><path d="M2 8Q2 6 4 6H7L9 3H15L17 6H20Q22 6 22 8V18Q22 20 20 20H4Q2 20 2 18Z"/><circle cx="12" cy="13" r="4"/></svg>Take a picture</button>
+<button id="drop"><span class="icon"><svg viewBox="0 0 24 24"><path d="M6 18H5a4 4 0 0 1-.6-8A7 7 0 0 1 18 8a5 5 0 0 1 0 10M12 21V11m-4 4 4-4 4 4"/></svg></span><strong><span class="desk">Drop your photo here</span><span class="touch">Select from gallery</span></strong><small>JPG, PNG or WebP · Up to 10 MB</small><span class="btn">Upload photo <svg viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19"/></svg></span></button>
+<div class="privacy"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Your photo stays on this device</div>
+<h3>Or try a sample photo</h3><div class="images"></div></div>
+<div id="result" hidden><img id="preview" alt="Photo being analyzed"><p id="caption"></p><h2 id="label"></h2><div id="scores"></div><p>These scores compare four classes. Other plants and unrelated photos can also get high scores. Confirm with a local crop expert before treatment.</p><button class="link" onclick="guide.showModal()">Compare symptoms ↗</button><button class="btn" id="reset">Scan another photo</button></div>
+<div role="status" id="error"></div></div></section></main>
+<footer style="justify-content:center">© 2026 Vamshi. All rights reserved.</footer>
+<dialog><h2>How it works</h2><p>Photograph rice leaves in daylight. Keep the affected area in focus and fill the frame with the plant.</p><p>PaddyLens resizes your photo to 32 × 32 pixels and runs the project’s convolutional neural network (CNN) in your browser. You can also select a sample from the project's test images.</p><p>The highest score is the model’s closest match. The model cannot verify that the photo shows rice or rule out other conditions. Use it for learning only.</p><form method="dialog"><button class="btn">Got it</button></form></dialog>
+<dialog id="guide"><h2>Rice crop guide</h2><p>Compare the marks on several leaves in daylight.</p>
+<h3>Leaf blast</h3><p>Look for elongated spots with pointed ends, pale centres and brown edges. <a href="https://www.knowledgebank.irri.org/training/fact-sheets/pest-management/diseases/item/blast-leaf-collar" target="_blank" rel="noopener">IRRI ↗</a></p>
+<h3>Brown spot</h3><p>Look for small oval brown marks with rounded ends. Compare their shape with the pointed marks of blast. <a href="https://mofa.gov.gh/site/images/pdf/production_guides/RICE_Production_Guide.pdf#page=18" target="_blank" rel="noopener">Rice guide ↗</a></p>
+<h3>Hispa damage</h3><p>Check for thin white streaks running parallel to the centre vein where beetles scraped the leaf. <a href="https://agritech.tnau.ac.in/expert_system/paddy/cppests_ricehispa.html" target="_blank" rel="noopener">TNAU ↗</a></p>
+<form method="dialog"><button class="btn">Back</button></form></dialog>
+<script src="model.js"></script><script>
+const $=id=>document.getElementById(id),drop=$('drop'),file=$('file'),preview=$('preview')
+const names=['Leaf blast','Brown spot','Hispa damage','Healthy']
+drop.onclick=()=>file.click()
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')}
+drop.ondragleave=()=>drop.classList.remove('over')
+drop.ondrop=e=>{e.preventDefault();drop.ondragleave();upload(e.dataTransfer.files[0])}
+$('camera').onchange=()=>{upload($('camera').files[0]);$('camera').value=''}
+file.onchange=()=>{upload(file.files[0]);file.value=''}
+function upload(f){
+ if(!f)return
+ if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>10485760)return $('error').textContent='Choose a JPG, PNG or WebP up to 10 MB.'
+ scan(URL.createObjectURL(f),false)
+}
+for(let i of [1,7,3,11,9,5]){
+ const btn=document.createElement('button')
+ btn.innerHTML='<img src="'+i+'.jpg" alt="Analyze rice sample '+i+'">'
+ btn.onclick=()=>scan(i+'.jpg',true)
+ document.querySelector('.images').append(btn)
+}
+let busy=false
+async function scan(src,sample){
+ if(busy)return
+ busy=true
+ $('error').textContent='Analyzing…'
+ try{
+  preview.src=src
+  await preview.decode()
+  if(Math.min(preview.naturalWidth,preview.naturalHeight)<32||preview.naturalWidth*preview.naturalHeight>32000000)throw Error('size')
+  const values=await infer(preview)
+  $('caption').textContent=(sample?'Sample photo':'Your photo')+' · Closest CNN match'
+  $('label').textContent=names[values.indexOf(Math.max(...values))]
+  $('scores').innerHTML=values.map((v,i)=>'<div class="line"><span>'+names[i]+'</span><b>'+(v<.001?'&lt;0.1':(100*v).toFixed(1))+'%</b></div><meter aria-label="'+names[i]+'" value="'+v+'"></meter>').join('')
+  $('start').hidden=true;$('result').hidden=false;$('error').textContent=''
+  $('reset').focus({preventScroll:true});$('result').scrollIntoView({block:'nearest'})
+ }catch(e){$('error').textContent=e.message==='size'?'Use a photo at least 32 pixels on each side and up to 32 megapixels.':'Unable to analyze. Check the image and your connection, then try again.'}
+ finally{busy=false;if(!sample)URL.revokeObjectURL(src)}
+}
+$('reset').onclick=()=>{$('result').hidden=true;$('start').hidden=false;preview.removeAttribute('src');drop.focus()}
+</script></html>
