@@ -1,6 +1,6 @@
 # PaddyLens
 
-**[Open the live demo](https://paddylens-vamshi.spiritedfoxglove16.chatgpt.site/)**
+**[Open the live demo](https://paddylens-vamshi.vercel.app/)**
 
 PaddyLens checks rice plant photos for signs of leaf blast, brown spot and hispa damage. The fourth possible result is healthy.
 
