@@ -1,0 +1,15 @@
+#care {margin:18px 0;padding:18px;background:#f1f8f2;border:1px solid #cce1d3;border-radius:18px;line-height:1.5}
+#care .careRow {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#care h3 {font-size:19px;margin:0}
+#care select {width:100%;font:inherit;padding:9px 6px;background:white;border:1px solid #accab9;border-radius:9px;color:#123e2d}
+#care #careLang {width:auto;font-size:15px}
+#care label {font-size:14px;display:block;min-width:0;flex:1 1 150px;margin:6px 0}
+#care input {accent-color:#07583c}
+#care .careRow label span {display:block;margin-bottom:3px;font-weight:600}
+#care .btn {width:100%;padding:13px 8px}
+#care a {color:#086547;text-decoration:underline;font-size:14px}
+#care small {display:block;margin-top:9px}
+#care #careDemo {color:#834600}
+#care #labelExample {padding:14px;background:#fff9e9;border-radius:10px;overflow-wrap:anywhere}
+#care #sprayAdvice {color:#193e32}
+#result #reset {margin-bottom:54px}

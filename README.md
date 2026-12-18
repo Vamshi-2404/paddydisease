@@ -26,6 +26,14 @@ The first sample illustrates why the full score distribution matters. Leaf blast
 > [!IMPORTANT]
 > The classifier always picks one of four labels, even for an unrelated photo. It cannot rule out other conditions. Confirm suspected damage with a local agricultural expert before choosing a treatment.
 
+## Farmer care plan
+
+After a scan, select English, తెలుగు or हिन्दी under **What should I do next?** Choose the growth stage and describe whether the field symptoms match. Select **Ask Gemini for a care plan** for field checks, practical prevention steps and a spray decision. This starts a fresh discussion and sends the label, rounded score, sample flag and selected field details. The photo stays on the device.
+
+The advice card works even when chat is unavailable. It distinguishes insect damage from fungal disease and flags a symptom mismatch or approaching harvest. An Indian label example is shown only under limited conditions for discussion with an agricultural officer. A high score alone never establishes a diagnosis or a need to spray.
+
+[Blast guidance](https://www.knowledgebank.irri.org/training/fact-sheets/pest-management/diseases/item/blast-leaf-collar) · [Brown spot guidance](https://agritech.tnau.ac.in/expert_system/paddy/cpdisbrownspot.html) · [Rice hispa guidance](https://agritech.tnau.ac.in/expert_system/paddy/cppests_ricehispa.html) · [Indian label reference](https://ppqs.gov.in/sites/default/files/azoxystrobin_16.7_tricyclazole_33.3_sc93fcrystal_crop_protection_ltd_1-merged.pdf#page=12)
+
 ## Ask PaddyLens
 
 <img align="right" src="docs/screenshots/paddylens-chat.jpg" alt="A Telugu conversation about photographing rice leaves" width="250">
@@ -87,7 +95,7 @@ The [architecture notes](docs/architecture.md) cover the model layout, class ord
 Run the checks from the repository root with Node.js 22 or newer. They use the bundled weights and a simulated Gemini stream. No API key or network access is required.
 
 ```bash
-node --test tests/chat.test.cjs tests/model.test.cjs
+node --test tests/chat.test.cjs tests/model.test.cjs tests/care.test.cjs
 ```
 
 See [development and deployment](docs/development.md) for the model export procedure and manual release checks.

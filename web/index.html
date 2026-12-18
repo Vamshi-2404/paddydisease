@@ -10,6 +10,8 @@
   <script defer src="js/model.js"></script>
   <script defer src="js/scanner.js"></script>
   <script defer src="js/chat.js"></script>
+  <link rel="stylesheet" href="css/care.css">
+  <script defer src="js/care.js"></script>
 </head>
 <body>
   <header>
@@ -51,6 +53,29 @@
           </div>
           <p>These scores compare four classes. Other plants and unrelated photos can also get high scores. Confirm with a local crop expert before treatment.</p>
           <button class="link" onclick="guide.showModal()">Compare symptoms ↗</button>
+          <div id="care">
+            <div class="careRow">
+              <h3 data-copy="title"></h3>
+              <select id="careLang" aria-label="Advice language"><option>English</option><option>తెలుగు</option><option>हिन्दी</option></select>
+            </div>
+            <small id="careDemo" data-copy="demo"></small>
+            <p id="fieldTip"></p>
+            <a id="careSource" data-copy="local" target="_blank" rel="noopener"></a>
+            <div class="careRow">
+              <label><span data-copy="stage"></span><select id="stage"></select></label>
+              <label><span data-copy="status"></span><select id="check"></select></label>
+            </div>
+            <label><input id="india" type="checkbox"> <span data-copy="india"></span></label>
+            <strong data-copy="spray"></strong>
+            <p id="sprayAdvice" aria-live="polite"></p>
+            <div id="labelExample" hidden>
+              <strong>Azoxystrobin 16.7% + Tricyclazole 33.3% SC</strong>
+              <p data-copy="label"></p>
+              <a href="https://ppqs.gov.in/sites/default/files/azoxystrobin_16.7_tricyclazole_33.3_sc93fcrystal_crop_protection_ltd_1-merged.pdf#page=12" target="_blank" rel="noopener" data-copy="reference"></a>
+            </div>
+            <button id="careAsk" class="btn" data-copy="plan"></button>
+            <small data-copy="privacy"></small>
+          </div>
           <button class="btn" id="reset">Scan another photo</button>
         </div>
         <div role="status" id="error">

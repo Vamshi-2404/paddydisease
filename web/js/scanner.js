@@ -47,14 +47,17 @@ async function scan(src, sample) {
     $('caption').textContent = (sample ? 'Sample photo' : 'Your photo') + ' · Closest CNN match'
     $('label').textContent = names[values.indexOf(Math.max(...values))]
     $('scores').innerHTML = values.map((v, i) => '<div class="line"><span>' + names[i] + '</span><b>' + (v < .001 ? '&lt;0.1' : (100 * v).toFixed(1)) + '%</b></div><meter aria-label="' + names[i] + '" value="' + v + '"></meter>').join('')
+    document.dispatchEvent(new CustomEvent('paddy:scan', { detail: {
+      kind: values.indexOf(Math.max(...values)), score: Math.round(100 * Math.max(...values)), sample
+    }}))
     $('start').hidden = true;
     $('result').hidden = false;
     $('error').textContent = ''
-    $('reset').focus({
+    $('careLang').focus({
       preventScroll: true
     });
     $('result').scrollIntoView({
-      block: 'nearest'
+      block: 'start'
     })
   } catch (e) {
     $('error').textContent = e.message === 'size' ? 'Use a photo at least 32 pixels on each side and up to 32 megapixels.' : 'Unable to analyze. Check the image and your connection, then try again.'

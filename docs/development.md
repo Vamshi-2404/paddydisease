@@ -36,10 +36,10 @@ The exporter reads `model/cnn_weights.hdf5` and replaces `web/assets/models/leaf
 
 ## Release checks
 
-- Run `node --test tests/chat.test.cjs tests/model.test.cjs` with Node.js 22 or later.
+- Run `node --test tests/chat.test.cjs tests/model.test.cjs tests/care.test.cjs` with Node.js 22 or later.
 - Open all six sample photos. In display order, the current model's closest matches are leaf blast, brown spot, healthy, hispa damage, brown spot and healthy. These are regression examples, not ground-truth annotations.
 - Upload a supported photo. Check reset, an unsupported file, and the size limit.
 - Check gallery and camera access on a phone, then keyboard navigation on desktop.
 - Ask a new question in each language. Verify the reply, follow-up context, cancellation, clear action and optional speech controls.
-- Confirm that the network request to the chat function contains only locale and text. Check the scanner still works without a Gemini key.
+- Confirm that the network request to the chat function contains only locale, text and optional care-plan metadata. Check the scanner still works without a Gemini key.
 - Update the [screenshots](screenshots/) when the UI changes. Keep credentials and personal images out of captures.

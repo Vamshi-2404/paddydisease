@@ -10,6 +10,8 @@ flowchart TD
   B --> C[Browser CNN]
   C --> D[Four class scores]
   D --> E[Crop guide]
+  D -->|Optional care plan| K1[Scan metadata and field details]
+  K1 --> H
   D -->|Optional label only| F[Editable question]
   G[Typed or dictated text] --> F
   F -->|Send| H[Vercel chat function]
@@ -38,6 +40,12 @@ The four output indices correspond to Blast, BrownSpot, Hispa and Normal in the 
 The [exporter](../tools/export_cnn.py) writes 82,614 little-endian float32 values. It folds each batch normalization layer into scale and offset vectors using epsilon 0.001. The binary contains no architecture metadata. Change the exporter and browser reader together when changing layer sizes.
 
 The desktop prediction action uses ResNet101. The web app uses the smaller CNN. Their predictions can differ. No independent field accuracy estimate is claimed.
+
+## Care plan
+
+The optional `field` object supplies class index, rounded top score, sample flag, growth stage, symptom confirmation and an India checkbox. The server maps the indices to predefined descriptions. Each new scan resets chat context. Starting a care plan uses the selected language and clears previous messages.
+
+The label example is gated to uploaded images with reported expert confirmation, India selected, a fungal match, tillering or booting/flowering, and a score of at least 70. The cutoff is a conservative UI filter, not a validated treatment threshold. The label must still be checked for exact crop stage, registration and harvest restrictions. The assistant is instructed to avoid generating pesticide names and dosages.
 
 ## Chat contract
 

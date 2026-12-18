@@ -24,7 +24,7 @@
     notice = el('.notice')
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition,
     tts = window.speechSynthesis
-  let history = [],
+  let history = [], fieldContext,
     active, rec, speech, c, scanBtn
 
   function controls() {
@@ -105,6 +105,7 @@
   function init() {
     cancel();
     history = [];
+    fieldContext = undefined;
     input.value = '';
     c = copy[lang.value];
     box.lang = lang.value
@@ -167,6 +168,7 @@
         },
         body: JSON.stringify({
           lang: lang.value,
+          field: fieldContext,
           messages: [...history, text]
         }),
         signal: controller.signal
@@ -262,6 +264,16 @@
     if (!sound.checked) silence();
     else speak([...feed.querySelectorAll('.bubble:not(.mine)')].at(-1)?.textContent || c[13])
   }
+  document.addEventListener('paddy:scan', init)
+  document.getElementById('reset').addEventListener('click', init)
+  document.addEventListener('paddy:plan', event => {
+    const { lang: locale, context, question } = event.detail
+    lang.value = locale
+    init()
+    fieldContext = context
+    box.showModal()
+    ask(question)
+  })
   launch.onclick = () => {
     scanOption();
     box.showModal()
