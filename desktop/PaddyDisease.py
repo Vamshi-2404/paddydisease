@@ -7,6 +7,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from tkinter.filedialog import askopenfilename
 import os
+from pathlib import Path
+
+# Resolve the original model and sample folders from any launch directory.
+os.chdir(Path(__file__).resolve().parents[1])
 import cv2
 from sklearn.metrics import f1_score
 import seaborn as sns
@@ -15,7 +19,7 @@ from sklearn.metrics import confusion_matrix
 from sklearn.metrics import precision_score
 from sklearn.metrics import recall_score
 import pandas as pd
-from keras.utils.np_utils import to_categorical
+from keras.utils import to_categorical
 from keras.layers import  MaxPooling2D
 from keras.layers import Dense, Dropout, Activation, Flatten
 from keras.layers import Convolution2D

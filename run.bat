@@ -1,2 +1,0 @@
-python PaddyDisease.py
-pause
